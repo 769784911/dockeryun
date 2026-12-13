@@ -4,9 +4,17 @@ NAS 一键部署脚本 —— 镜像全部来自阿里云私有仓库（不走 D
 
 ## 用法
 
+国内网络用 jsDelivr 或 ghfast 镜像（实测可用）：
+
 ```bash
-curl -sL https://raw.githubusercontent.com/769784911/dockeryun/main/dockeryun.sh -o /tmp/dockeryun.sh
-sudo bash /tmp/dockeryun.sh
+# ① jsDelivr CDN（推荐）
+curl -sL https://cdn.jsdelivr.net/gh/769784911/dockeryun@main/dockeryun.sh -o /tmp/dockeryun.sh && sudo bash /tmp/dockeryun.sh
+
+# ② ghfast 代理
+curl -sL https://ghfast.top/https://raw.githubusercontent.com/769784911/dockeryun/main/dockeryun.sh -o /tmp/dockeryun.sh && sudo bash /tmp/dockeryun.sh
+
+# ③ 能直连 GitHub 的话
+curl -sL https://raw.githubusercontent.com/769784911/dockeryun/main/dockeryun.sh -o /tmp/dockeryun.sh && sudo bash /tmp/dockeryun.sh
 ```
 
 也可以直接 clone 下来跑：
