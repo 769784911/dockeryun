@@ -8,7 +8,8 @@
 # ================= 阿里云 ACR =================
 ACR_REGISTRY="crpi-j9rp3r7j1xd7m3sw.cn-beijing.personal.cr.aliyuncs.com"
 ACR_NAMESPACE="yunnas"
-ACR_USER="${ACR_USER:-}"
+# 用户名固定（只改这里即可），密码启动时输入
+ACR_USER="${ACR_USER:-aliyun1993384785}"
 ACR_PASS="${ACR_PASS:-}"
 
 PROJECT_NAME="董云 NAS 一键部署主菜单"
@@ -57,11 +58,9 @@ acr_login() {
     echo -e "${YELLOW}镜像都放在 ${ACR_REGISTRY}/${ACR_NAMESPACE}（私有仓库，需要登录才能拉取）${RESET}"
     echo -e "${YELLOW}凭证在阿里云控制台：容器镜像服务 → 访问凭证${RESET}"
     echo ""
-    if [ -z "$ACR_USER" ]; then
-        echo -n -e "${BOLD}用户名: ${RESET}"; read ACR_USER
-    fi
+    echo -e "${YELLOW}用户名: ${GREEN}${ACR_USER}${RESET}"
     if [ -z "$ACR_PASS" ]; then
-        echo -n -e "${BOLD}固定密码: ${RESET}"; read -rs ACR_PASS; echo ""
+        echo -n -e "${BOLD}请输入固定密码: ${RESET}"; read -rs ACR_PASS; echo ""
     fi
     if echo "$ACR_PASS" | sudo docker login "$ACR_REGISTRY" -u "$ACR_USER" --password-stdin >/dev/null 2>&1; then
         echo -e "${GREEN}✓ 登录成功${RESET}"
